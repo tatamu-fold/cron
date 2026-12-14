@@ -11,6 +11,16 @@
 */5 * * * *         SakamichiSeries/news-archive/scraper.yml
 30 */6 * * *        SakamichiSeries/news-archive/checker.yml
 3-55/12 */6 * * *   Tieba-Talk-public/scraper-runner.yml
+30 2-22/4 * * *     hko-tg-public/hko.yml
+4 */12 * * *        lemino-public/ft.yml
+30 */12 * * *       url-checking-public/url.yml
+31 20 * * *         taleo-public/taleo.yml
+30 10 * * *          TunnelBear-public/check_ALL_Auckland.yml
+20 8 * * *          TunnelBear-public/check_ALL_Chatham.yml
+31 20 * * 6,0       mail-digest-public/mail.yml
+31 20 * * *         SonyMusicSolutions-public/checker.yml
+1 15 * * *          nogi-sp-public/gashaclip.yml
+31 20 * * *         bench-public/fetch.yml
 
 
 # self: keep this LAST. It ends the current run and starts the next one.
