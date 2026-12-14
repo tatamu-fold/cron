@@ -4,24 +4,35 @@ name: cron
 on:
   workflow_dispatch:
     inputs:
-      since:
-        description: "Handoff time (set automatically)"
+      window:
+        description: "Window start, epoch seconds (set automatically)"
         required: false
         type: string
   schedule:
     - cron: "23 * * * *"   # watchdog: restarts the chain if it ever breaks
 
-concurrency:
-  group: cron         # only one cron runs; at most one waits
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      window: ${{ steps.w.outputs.window }}
+    steps:
+      - id: w
+        env:
+          GIVEN: ${{ inputs.window }}
+        # within 15 min of a boundary, a new run belongs to the next window
+        run: echo "window=${GIVEN:-$(( ($(date +%s) + 900) / 14400 * 14400 ))}" >> "$GITHUB_OUTPUT"
+
   run:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    concurrency:             # one run per window; neighbouring windows may overlap
+      group: cron-${{ needs.plan.outputs.window }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
@@ -31,7 +42,8 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
-          SINCE: ${{ inputs.since }}
+          WINDOW: ${{ needs.plan.outputs.window }}
+          CATCH_UP: ${{ inputs.window != '' }}
         run: python3 -u cron.py
 
       - name: Alert if the cron itself failed

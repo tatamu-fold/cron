@@ -8,5 +8,5 @@
 # 0 9 * * 1-5     other-owner/other-repo/report.yml
 
 # self: keep this LAST. It ends the current run and starts the next one.
-# Change "scheduler" if your repo has a different name.
-0 */4 * * *     cron/scheduler.yml
+# Change "cron" if your repo has a different name.
+50 3-23/4 * * *     cron/cron.yml

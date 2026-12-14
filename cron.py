@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Cron dispatcher running inside GitHub Actions (standard library only).
 
-Reads cron.tab (UTC), triggers workflows via workflow_dispatch until the next
-time its own cron.tab line matches, then triggers itself and exits.
+Each run owns a fixed 4h window (00, 04, 08 ... UTC). It triggers the workflows
+in cron.tab that are due inside that window. Its own cron.tab line starts the next
+run early, which waits for the boundary.
 
     python cron.py          # run
     python cron.py --check  # validate cron.tab, show next run times
@@ -24,8 +25,10 @@ OWNER = REPO.split("/")[0]
 # e.g. me/cron/.github/workflows/cron.yml@refs/heads/main
 SELF_FILE = os.getenv("GITHUB_WORKFLOW_REF", "x/cron.yml@x").split("@")[0].split("/")[-1]
 SELF_REF = os.getenv("GITHUB_REF_NAME", "main")
+WINDOW = 4 * 3600                              # seconds
 MAX_CATCH_UP = timedelta(minutes=30)
-MAX_WINDOW = timedelta(hours=5, minutes=30)   # hosted jobs are killed at 6h
+EARLIEST_HANDOFF = timedelta(minutes=30)       # self line only counts this close to the end
+LATEST_HANDOFF = timedelta(minutes=5)          # trigger self by now even if the line didn't
 MINUTE = timedelta(minutes=1)
 
 
@@ -174,18 +177,24 @@ def floor_minute(t):
     return t.replace(second=0, microsecond=0)
 
 
-def start_time(now):
-    """Resume from the handoff time so boundary-minute jobs aren't lost."""
-    since = os.getenv("SINCE", "").strip()
-    if since:
-        try:
-            t = datetime.fromisoformat(since.replace("Z", "+00:00"))
-            if t.tzinfo is None:
-                t = t.replace(tzinfo=timezone.utc)
-            return max(floor_minute(t.astimezone(timezone.utc)), floor_minute(now - MAX_CATCH_UP))
-        except ValueError:
-            log(f"ignoring bad SINCE value: {since!r}")
-    return floor_minute(now)
+def window_bounds(now):
+    """WINDOW (epoch seconds of the window start) comes from the workflow."""
+    start = int(os.getenv("WINDOW") or now.timestamp() // WINDOW * WINDOW)
+    begin = datetime.fromtimestamp(start, timezone.utc)
+    return begin, begin + timedelta(seconds=WINDOW)
+
+
+def first_tick(now, begin):
+    if now <= begin:                      # started early: wait for the boundary
+        return begin
+    if os.getenv("CATCH_UP") != "true":   # manual/watchdog: don't replay, avoids duplicates
+        return floor_minute(now)
+    oldest = floor_minute(now - MAX_CATCH_UP)
+    if begin < oldest:
+        notify(f"⚠️ cron started late: jobs due from {begin:%F %H:%M} "
+               f"up to {oldest:%H:%M} UTC were skipped")
+        return oldest
+    return begin
 
 
 def sleep_until(t):
@@ -214,11 +223,16 @@ def main():
         notify(f"🛑 cron stopped: cron.tab has no line for {REPO}/{SELF_FILE}")
         return 1
 
-    tick = start_time(now)
-    ends = [t for j in selves if (t := j.next_after(tick))]
-    end = min(ends) if ends else tick + MAX_WINDOW
-    end = min(end, floor_minute(now) + MAX_WINDOW)
-    log(f"window {tick:%F %H:%M} -> {end:%F %H:%M} UTC, {len(others)} jobs")
+    begin, end = window_bounds(now)
+    if now >= end:
+        log("window already over (duplicate run), nothing to do")
+        return 0
+    tick = first_tick(now, begin)
+    log(f"window {begin:%F %H:%M} -> {end:%F %H:%M} UTC, {len(others)} jobs")
+
+    me = selves[0]
+    me.ref = me.ref or SELF_REF
+    handoff = None
 
     with ThreadPoolExecutor(max_workers=8) as pool:   # slow retries don't block ticks
         while tick < end:
@@ -226,13 +240,13 @@ def main():
             for job in others:
                 if job.matches(tick):
                     pool.submit(dispatch, job)
+            due = me.matches(tick) and tick >= end - EARLIEST_HANDOFF
+            if handoff is None and (due or tick >= end - LATEST_HANDOFF):
+                next_window = {"window": str(int(end.timestamp()))}
+                handoff = pool.submit(dispatch, me, next_window, 5)
             tick += MINUTE
-        sleep_until(end)
 
-    # hand off to the next run; it starts once this one exits (concurrency group)
-    me = selves[0]
-    me.ref = me.ref or SELF_REF
-    return 0 if dispatch(me, {"since": end.isoformat()}, attempts=5) else 1
+    return 0 if handoff and handoff.result() else 1
 
 
 if __name__ == "__main__":
