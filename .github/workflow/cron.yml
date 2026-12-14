@@ -1,0 +1,47 @@
+# save as .github/workflows/cron.yml
+name: cron
+
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Handoff time (set automatically)"
+        required: false
+        type: string
+  schedule:
+    - cron: "23 * * * *"   # watchdog: restarts the chain if it ever breaks
+
+concurrency:
+  group: cron         # only one cron runs; at most one waits
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run cron
+        env:
+          DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
+          SINCE: ${{ inputs.since }}
+        run: python3 -u cron.py
+
+      - name: Alert if the cron itself failed
+        if: failure()
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
+        run: |
+          curl -sS "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TG_CHAT_ID}" \
+            ${TG_THREAD_ID:+-d message_thread_id="${TG_THREAD_ID}"} \
+            --data-urlencode text="🛑 cron run failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
