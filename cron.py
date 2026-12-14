@@ -154,7 +154,7 @@ def dispatch(job, inputs=None, attempts=3):
                 body["inputs"] = inputs
             workflow = urllib.parse.quote(job.workflow)
             github("POST", f"/repos/{job.repo}/actions/workflows/{workflow}/dispatches", body)
-            log(f"triggered {job.name}@{ref}")
+            log(f"triggered {job.name}@{ref} https://github.com/{job.repo}/actions/workflows/{workflow}")
             return True
         except urllib.error.HTTPError as e:
             error = f"HTTP {e.code}: {e.read().decode(errors='replace')[:300]}"
