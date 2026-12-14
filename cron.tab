@@ -6,6 +6,8 @@
 # */15 * * * *    my-repo/sync.yml
 # 30 2 * * *      my-repo/backup.yml@main
 # 0 9 * * 1-5     other-owner/other-repo/report.yml
+*/4 1-15 * * * SakamichiSeries/blog-archive-scraper-public/scraper.yml
+0 16 * * * SakamichiSeries/blog-archive-scraper-public/scraper_all.yml
 
 # self: keep this LAST. It ends the current run and starts the next one.
 # Change "cron" if your repo has a different name.
