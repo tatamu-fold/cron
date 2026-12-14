@@ -40,8 +40,8 @@ jobs:
         env:
           DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
+          TG_CHAT_ID: "-1002646331785"
+          TG_THREAD_ID: "6"
           WINDOW: ${{ needs.plan.outputs.window }}
           CATCH_UP: ${{ inputs.window != '' }}
         run: python3 -u cron.py
@@ -50,8 +50,8 @@ jobs:
         if: failure()
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
+          TG_CHAT_ID: "-1002646331785"
+          TG_THREAD_ID: "6"
         run: |
           curl -sS "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TG_CHAT_ID}" \
