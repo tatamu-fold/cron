@@ -3,9 +3,9 @@
 # Every target workflow needs "on: workflow_dispatch:".
 
 # examples - replace with yours
-*/15 * * * *    my-repo/sync.yml
-30 2 * * *      my-repo/backup.yml@main
-0 9 * * 1-5     other-owner/other-repo/report.yml
+# */15 * * * *    my-repo/sync.yml
+# 30 2 * * *      my-repo/backup.yml@main
+# 0 9 * * 1-5     other-owner/other-repo/report.yml
 
 # self: keep this LAST. It ends the current run and starts the next one.
 # Change "scheduler" if your repo has a different name.
