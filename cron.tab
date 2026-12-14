@@ -10,6 +10,7 @@
 0 16 * * *          SakamichiSeries/blog-archive-scraper-public/scraper_all.yml
 */5 * * * *         SakamichiSeries/news-archive/scraper.yml
 30 */6 * * *        SakamichiSeries/news-archive/checker.yml
+3-55/12 */6 * * *   Tieba-Talk-public/scraper-runner.yml
 
 
 # self: keep this LAST. It ends the current run and starts the next one.
