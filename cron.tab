@@ -21,7 +21,7 @@
 31 20 * * *         SonyMusicSolutions-public/checker.yml
 1 15 * * *          nogi-sp-public/gashaclip.yml
 31 20 * * *         bench-public/fetch.yml
-
+50 7 * * *         Sakamichi_SHOWROOM/dispatcher.yml
 
 # self: keep this LAST. It ends the current run and starts the next one.
 # Change "cron" if your repo has a different name.
