@@ -8,8 +8,8 @@ on:
         description: "Window start, epoch seconds (set automatically)"
         required: false
         type: string
-  schedule:
-    - cron: "23 * * * *"   # watchdog: restarts the chain if it ever breaks
+  # schedule:
+  #   - cron: "23 * * * *"   # watchdog: restarts the chain if it ever breaks
 
 permissions:
   contents: read
@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 350
     concurrency:             # one run per window; neighbouring windows may overlap
       group: cron-${{ needs.plan.outputs.window }}
-      cancel-in-progress: false
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
 

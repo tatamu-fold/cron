@@ -3,19 +3,19 @@
 # Every target workflow needs "on: workflow_dispatch:".
 
 # examples - replace with yours
-# */15 * * * *    my-repo/sync.yml
-# 30 2 * * *      my-repo/backup.yml@main
-# 0 9 * * 1-5     other-owner/other-repo/report.yml
+# */15 * * * *      my-repo/sync.yml
+# 30 2 * * *        my-repo/backup.yml@main
+# 0 9 * * 1-5       other-owner/other-repo/report.yml
 */4 1-15 * * *      SakamichiSeries/blog-archive-scraper-public/scraper.yml
 0 16 * * *          SakamichiSeries/blog-archive-scraper-public/scraper_all.yml
 */5 * * * *         SakamichiSeries/news-archive/scraper.yml
 30 */6 * * *        SakamichiSeries/news-archive/checker.yml
 3-55/12 */6 * * *   Tieba-Talk-public/scraper-runner.yml
-30 2-22/4 * * *     hko-tg-public/hko.yml
+50 3-23/4 * * *     hko-tg-public/hko.yml
 4 */12 * * *        lemino-public/ft.yml
 30 */12 * * *       url-checking-public/url.yml
 31 20 * * *         taleo-public/taleo.yml
-30 10 * * *          TunnelBear-public/check_ALL_Auckland.yml
+30 10 * * *         TunnelBear-public/check_ALL_Auckland.yml
 20 8 * * *          TunnelBear-public/check_ALL_Chatham.yml
 31 20 * * 6,0       mail-digest-public/mail.yml
 31 20 * * *         SonyMusicSolutions-public/checker.yml
