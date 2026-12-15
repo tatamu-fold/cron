@@ -23,11 +23,12 @@
 31 20 * * *         bench-public/fetch.yml
 50 7 * * *          Sakamichi_SHOWROOM/dispatcher.yml
 0 23 * * *          meet-greet-public/dispatcher.yml
-0 17 * * *          games-actions/fes.yml
-0 8 * * *           games-actions/fra.yml
+0 17 * * 4          games-actions/fes.yml
+0 8 * * 3           games-actions/fra.yml
 0 23 * * *          games-actions/fra_daily.yml
-0 20 * * *          games-actions/koi.yml
+0 20 * * 5          games-actions/koi.yml
 0 20 * * *          mv-ranking/mv.yml
+31 10 25 * *        Sakamichi-Profile-Photos/Sakamichi.yml
 
 # self: keep this LAST. It ends the current run and starts the next one.
 # Change "cron" if your repo has a different name.
