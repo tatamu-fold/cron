@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 350
     concurrency:             # one run per window; neighbouring windows may overlap
       group: cron-${{ needs.plan.outputs.window }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
