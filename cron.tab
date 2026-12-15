@@ -27,6 +27,7 @@
 0 8 * * *           games-actions/fra.yml
 0 23 * * *          games-actions/fra_daily.yml
 0 20 * * *          games-actions/koi.yml
+0 20 * * *mv-ranking/mv.yml
 
 # self: keep this LAST. It ends the current run and starts the next one.
 # Change "cron" if your repo has a different name.
