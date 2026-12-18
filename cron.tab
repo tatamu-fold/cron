@@ -6,31 +6,45 @@
 # */15 * * * *      my-repo/sync.yml
 # 30 2 * * *        my-repo/backup.yml@main
 # 0 9 * * 1-5       other-owner/other-repo/report.yml
-*/4 1-15 * * *      SakamichiSeries/blog-archive-scraper-public/scraper.yml
-0 16 * * *          SakamichiSeries/blog-archive-scraper-public/scraper_all.yml
-*/5 * * * *         SakamichiSeries/news-archive/scraper.yml
-30 */6 * * *        SakamichiSeries/news-archive/checker.yml
-3-59/6 0-16 * * *   Tieba-Talk-public/scraper-runner.yml
-3-59/20 17-23 * * * Tieba-Talk-public/scraper-runner.yml
-50 3-23/4 * * *     hko-tg-public/hko.yml
-4 */12 * * *        lemino-public/ft.yml
-30 */12 * * *       url-checking-public/url.yml
-31 21 * * *         taleo-public/taleo.yml
-50 10 * * *         TunnelBear-public/check_ALL_Auckland.yml
-5 10 * * *          TunnelBear-public/check_ALL_Chatham.yml
-31 20 * * 6         mail-digest-public/mail.yml
-20 20 * * *         SonyMusicSolutions-public/checker.yml
-1 15 * * *          nogi-sp-public/gashaclip.yml
-20 20 * * *         bench-public/fetch.yml
+
 # 池田瑛紗 Next Live: 16:00 JST
 50 6-13 * * *       Sakamichi_SHOWROOM/dispatcher.yml
+
+# HKO
+50 3-23/4 * * *     hko-tg-public/hko.yml
+
+# blog and news archive scrapers
+*/4 1-15 * * *      SakamichiSeries/blog-archive-scraper-public/scraper.yml
+0 16 * * *          SakamichiSeries/blog-archive-scraper-public/scraper_all.yml
+*/5 0-16 * * *      SakamichiSeries/news-archive/scraper.yml
+*/20 17-23 * * *    SakamichiSeries/news-archive/scraper.yml
+
+# discussion scrapers
+3-59/6 0-16 * * *   Tieba-Talk-public/scraper-runner.yml
+3-59/20 17-23 * * * Tieba-Talk-public/scraper-runner.yml
+
+# miiguri
 0 23 * * *          meet-greet-public/dispatcher.yml
+
+# games
 0 17 * * 4          games-actions/fes.yml
 0 8 * * 3           games-actions/fra.yml
 0 23 * * *          games-actions/fra_daily.yml
 0 20 * * 5          games-actions/koi.yml
-0 20 * * *          mv-ranking/mv.yml
+
+# Bot group
+4 */12 * * *        lemino-public/ft.yml
+30 */12 * * *       url-checking-public/url.yml
+30 */6 * * *        SakamichiSeries/news-archive/checker.yml
+5 10 * * *          TunnelBear-public/check_ALL_Chatham.yml
 31 10 25 * *        Sakamichi-Profile-Photos/Sakamichi.yml
+50 10 * * *         TunnelBear-public/check_ALL_Auckland.yml
+1 15 * * *          nogi-sp-public/gashaclip.yml
+0 20 * * *          mv-ranking/mv.yml
+10 20 * * *         SonyMusicSolutions-public/checker.yml
+20 20 * * *         bench-public/fetch.yml
+31 20 * * 6         mail-digest-public/mail.yml
+31 21 * * *         taleo-public/taleo.yml
 
 # self: keep this LAST. It ends the current run and starts the next one.
 # Change "cron" if your repo has a different name.
