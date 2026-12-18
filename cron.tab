@@ -10,7 +10,8 @@
 0 16 * * *          SakamichiSeries/blog-archive-scraper-public/scraper_all.yml
 */5 * * * *         SakamichiSeries/news-archive/scraper.yml
 30 */6 * * *        SakamichiSeries/news-archive/checker.yml
-3-55/12 */6 * * *   Tieba-Talk-public/scraper-runner.yml
+3-59/6 0-16 * * *   Tieba-Talk-public/scraper-runner.yml
+3-59/20 17-23 * * * Tieba-Talk-public/scraper-runner.yml
 50 3-23/4 * * *     hko-tg-public/hko.yml
 4 */12 * * *        lemino-public/ft.yml
 30 */12 * * *       url-checking-public/url.yml
@@ -21,7 +22,7 @@
 20 20 * * *         SonyMusicSolutions-public/checker.yml
 1 15 * * *          nogi-sp-public/gashaclip.yml
 20 20 * * *         bench-public/fetch.yml
-#                   池田瑛紗 Next Live: 16:00 JST
+# 池田瑛紗 Next Live: 16:00 JST
 50 6-13 * * *       Sakamichi_SHOWROOM/dispatcher.yml
 0 23 * * *          meet-greet-public/dispatcher.yml
 0 17 * * 4          games-actions/fes.yml
